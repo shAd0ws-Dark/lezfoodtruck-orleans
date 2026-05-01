@@ -64,3 +64,30 @@ Stage Summary:
 - Uber Eats delivery card now uses the real uploaded logo image instead of SVG placeholder
 - Image located at /public/images/logos/uber-eats.png (193KB)
 - Delivery section maintains consistent styling with image (36x36px, object-fit: contain)
+
+---
+Task ID: 3
+Agent: Main
+Task: Add Just Eat logo, opening hours, and prepare deployment
+
+Work Log:
+- Copied Just Eat logo from upload to /public/images/logos/just-eat.png
+- Replaced Just Eat SVG placeholder with real logo image
+- Added opening hours section in location:
+  - Midi: 11h30-14h00, Soir: 18h00-22h00
+  - Fermé lundi midi et vendredi midi (displayed as red badges)
+- Added dynamic open/close status JavaScript (checks current time + day)
+  - Green dot + "Ouvert — Service du midi/soir" when open
+  - Red dot + appropriate closed message when closed
+- Added hours display in footer for quick reference
+- Added CSS for hours-card, hours-item, hours-closed, footer-hours, loc-status.closed
+- Verified all 25 images exist and load correctly (200 OK)
+- Created static file mini-service (mini-services/static-server) for stability
+- Server responds correctly to all image and page requests
+
+Stage Summary:
+- All 3 delivery logos (Uber Eats, Deliveroo, Just Eat) using real uploaded images
+- Dynamic open/close status based on actual time (respects Mon/Fri lunch closures)
+- Hours displayed in location section AND footer
+- 25 images all verified present and accessible
+- Site is stable with static server fallback

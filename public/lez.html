@@ -153,11 +153,18 @@ section{padding:80px 24px}
 .loc-title{font-size:clamp(22px,3vw,32px);font-weight:900;margin-bottom:12px}
 .loc-title span{color:var(--z-orange)}
 .loc-text{font-size:14px;color:#888;line-height:1.7;margin-bottom:20px}
-.loc-status{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:#1A1A1A;border-radius:20px;border:1px solid rgba(255,106,0,.15);margin-bottom:24px;font-size:13px;color:var(--z-white)}
+.loc-status{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:#1A1A1A;border-radius:20px;border:1px solid rgba(255,106,0,.15);margin-bottom:12px;font-size:13px;color:var(--z-white)}
+.loc-status.closed{border-color:rgba(255,60,60,.3)}
 .loc-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:dotPulse 1.5s infinite}
+.loc-status.closed .loc-dot{background:#f66;animation:none}
 @keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
 .loc-btns{display:flex;gap:12px;flex-wrap:wrap}
 @media(max-width:768px){.loc-btns{justify-content:center}}
+.hours-card{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.hours-item{display:flex;align-items:center;gap:6px;font-size:12px;color:#ccc;padding:6px 12px;background:#1A1A1A;border-radius:8px;border:1px solid rgba(255,106,0,.1)}
+.hours-item svg{width:14px;height:14px;flex-shrink:0}
+.hours-closed{color:#f66}
+.hours-closed svg{stroke:#f66}
 
 /* FINAL CTA */
 #final-cta{background:var(--z-orange);text-align:center;color:var(--z-black);padding:80px 24px}
@@ -176,6 +183,8 @@ footer{background:var(--z-black);padding:40px 24px;text-align:center;border-top:
 .footer-logo{font-size:20px;font-weight:900;margin-bottom:8px}
 .footer-logo span{color:var(--z-orange)}
 footer p{font-size:12px;color:#555;line-height:1.8}
+footer .footer-hours{display:flex;gap:16px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+footer .footer-hours span{font-size:11px;color:#666;padding:4px 10px;background:#111;border-radius:6px}
 footer .tiktok-link{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:var(--z-orange);transition:opacity .2s}
 footer .tiktok-link:hover{opacity:.7}
 footer .tiktok-link svg{width:16px;height:16px;fill:var(--z-orange)}
@@ -270,14 +279,7 @@ footer .tiktok-link svg{width:16px;height:16px;fill:var(--z-orange)}
         <div><div class="dc-name">Deliveroo</div><div class="dc-sub">Livré chez vous</div></div>
       </a>
       <a href="#" class="delivery-card">
-        <svg viewBox="0 0 48 48" fill="none">
-          <line x1="20" y1="8" x2="20" y2="40" stroke="#FF6A00" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="12" y1="16" x2="12" y2="32" stroke="#FF6A00" stroke-width="2" stroke-linecap="round"/>
-          <line x1="28" y1="16" x2="28" y2="32" stroke="#FF6A00" stroke-width="2" stroke-linecap="round"/>
-          <line x1="8" y1="16" x2="32" y2="16" stroke="#FFA500" stroke-width="2" stroke-linecap="round"/>
-          <line x1="6" y1="18" x2="10" y2="24" stroke="#FFA500" stroke-width="2" stroke-linecap="round"/>
-          <line x1="30" y1="18" x2="34" y2="24" stroke="#FFA500" stroke-width="2" stroke-linecap="round"/>
-        </svg>
+        <img src="/images/logos/just-eat.png" alt="Just Eat" style="width:36px;height:36px;object-fit:contain;flex-shrink:0">
         <div><div class="dc-name">Just Eat</div><div class="dc-sub">Commandez vite</div></div>
       </a>
     </div>
@@ -425,7 +427,27 @@ footer .tiktok-link svg{width:16px;height:16px;fill:var(--z-orange)}
       </div>
       <h2 class="loc-title">Disponible à <span>Orléans</span> et alentours</h2>
       <p class="loc-text">Food truck mobile — consultez nos réseaux pour les emplacements du jour.</p>
-      <div class="loc-status"><div class="loc-dot"></div> Disponible aujourd&apos;hui</div>
+      <div class="loc-status" id="locStatus"><div class="loc-dot"></div> <span id="locStatusText">Vérification...</span></div>
+      <div class="hours-card">
+        <div class="hours-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FF6A00" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <span><strong>Midi :</strong> 11h30 - 14h00</span>
+        </div>
+        <div class="hours-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FF6A00" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <span><strong>Soir :</strong> 18h00 - 22h00</span>
+        </div>
+      </div>
+      <div class="hours-card">
+        <div class="hours-item hours-closed">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          Fermé le lundi midi
+        </div>
+        <div class="hours-item hours-closed">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          Fermé le vendredi midi
+        </div>
+      </div>
       <div class="loc-btns">
         <a href="https://maps.google.com/?q=Orleans+France" target="_blank" rel="noopener" class="btn-outline" style="border-color:var(--z-orange);color:var(--z-orange)">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
@@ -474,6 +496,11 @@ footer .tiktok-link svg{width:16px;height:16px;fill:var(--z-orange)}
   <div class="footer-logo">LE <span>Z</span></div>
   <p>&copy; 2025 Le Z | Burgers Braisé Orléans</p>
   <p>Orléans et alentours &middot; Halal &middot; 100% Frais</p>
+  <div class="footer-hours">
+    <span>Midi : 11h30-14h00</span>
+    <span>Soir : 18h00-22h00</span>
+    <span>Fermé lun. &amp; ven. midi</span>
+  </div>
   <a href="https://tiktok.com/@zfoodtruck" target="_blank" rel="noopener" class="tiktok-link">
     <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.48V13.2a8.28 8.28 0 005.58 2.15V11.9a4.83 4.83 0 01-3.77-1.84V6.69h3.77z"/></svg>
     @zfoodtruck
@@ -661,6 +688,44 @@ requestAnimationFrame(count);
 },{threshold:.5});
 document.querySelectorAll('.counter-num').forEach(function(el){counterObs.observe(el)});
 
+// === DYNAMIC OPEN/CLOSE STATUS ===
+(function(){
+var now=new Date();
+var day=now.getDay();
+var h=now.getHours();
+var m=now.getMinutes();
+var t=h*60+m;
+var statusEl=document.getElementById('locStatus');
+var textEl=document.getElementById('locStatusText');
+var isOpen=false;
+var label='';
+
+// 0=dim,1=lun,2=mar,3=mer,4=jeu,5=ven,6=sam
+var isLunchClosed=(day===1||day===5);
+if(isLunchClosed&&t>=690&&t<=840){
+  // Closed lunch on Monday/Friday (11h30-14h00)
+  isOpen=false;
+  label='Fermé — Prochain service à 18h00';
+}else if(t>=690&&t<=840){
+  isOpen=true;label='Ouvert — Service du midi';
+}else if(t>=1080&&t<=1320){
+  isOpen=true;label='Ouvert — Service du soir';
+}else if(t<690){
+  isOpen=false;label='Ferme à 11h30';
+}else if(t>840&&t<1080){
+  isOpen=false;label='Réouverture à 18h00';
+}else{
+  isOpen=false;label='Réouverture demain à 11h30';
+}
+
+if(isOpen){
+  statusEl.classList.remove('closed');
+  textEl.textContent=label;
+}else{
+  statusEl.classList.add('closed');
+  textEl.textContent=label;
+}
+})();
 
 })();
 </script>
