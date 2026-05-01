@@ -25,8 +25,9 @@ button{cursor:pointer;border:none;background:none;font:inherit;color:inherit}
 /* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:9999;height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;transition:all .3s ease;background:transparent}
 nav.scrolled{height:52px;background:rgba(5,5,5,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(255,106,0,.1)}
-.nav-logo{font-size:22px;font-weight:900;letter-spacing:-1px;color:var(--z-white)}
-.nav-logo span{color:var(--z-orange)}
+.nav-logo{display:flex;align-items:center;gap:8px}
+.nav-logo img{height:40px;width:auto;object-fit:contain}
+nav.scrolled .nav-logo img{height:28px}
 .nav-links{display:flex;gap:32px;align-items:center}
 .nav-links a{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:#888;transition:color .2s}
 .nav-links a:hover{color:var(--z-orange)}
@@ -211,18 +212,13 @@ footer .tiktok-link svg{width:16px;height:16px;fill:var(--z-orange)}
 
 <!-- LOADING SCREEN -->
 <div id="loader">
-  <svg width="80" height="90" viewBox="0 0 80 90" fill="none">
-    <path d="M10 80 L10 25 Q10 10 25 10 L55 10 Q70 10 70 25 L70 80 Q70 88 60 88 L20 88 Q10 88 10 80Z" stroke="#FF6A00" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <path d="M25 30 L25 68" stroke="#FF6A00" stroke-width="3" stroke-linecap="round"/>
-    <path d="M55 30 L55 68" stroke="#FF6A00" stroke-width="3" stroke-linecap="round"/>
-    <path d="M25 48 L55 48" stroke="#FF6A00" stroke-width="3" stroke-linecap="round"/>
-  </svg>
+  <img src="/images/logo-lez.png" alt="Le Z" style="width:80px;height:80px;object-fit:contain;animation:pulse 1.5s ease infinite">
   <div class="loader-text" style="font-size:14px;color:var(--z-orange);letter-spacing:6px;text-transform:uppercase;font-weight:900;margin-top:16px">LE Z</div>
 </div>
 
 <!-- NAVIGATION -->
 <nav id="nav">
-  <div class="nav-logo">LE <span>Z</span></div>
+  <a href="#hero" class="nav-logo"><img src="/images/logo-lez.png" alt="Le Z"></a>
   <div class="nav-links">
     <a href="#menu">Menu</a>
     <a href="#order">Commander</a>
@@ -270,15 +266,15 @@ footer .tiktok-link svg{width:16px;height:16px;fill:var(--z-orange)}
   </div>
   <div class="reveal">
     <div class="delivery-grid">
-      <a href="#" class="delivery-card">
+      <a href="https://www.ubereats.com/fr/search/orleans?q=le%20z" target="_blank" rel="noopener" class="delivery-card">
         <img src="/images/logos/uber-eats.png" alt="Uber Eats" style="width:36px;height:36px;object-fit:contain;flex-shrink:0">
         <div><div class="dc-name">Uber Eats</div><div class="dc-sub">Livraison rapide</div></div>
       </a>
-      <a href="#" class="delivery-card">
+      <a href="https://deliveroo.fr/fr/search/orleans?q=le%20z" target="_blank" rel="noopener" class="delivery-card">
         <img src="/images/logos/deliveroo.png" alt="Deliveroo" style="width:36px;height:36px;object-fit:contain;flex-shrink:0">
         <div><div class="dc-name">Deliveroo</div><div class="dc-sub">Livré chez vous</div></div>
       </a>
-      <a href="#" class="delivery-card">
+      <a href="https://www.just-eat.fr/" target="_blank" rel="noopener" class="delivery-card">
         <img src="/images/logos/just-eat.png" alt="Just Eat" style="width:36px;height:36px;object-fit:contain;flex-shrink:0">
         <div><div class="dc-name">Just Eat</div><div class="dc-sub">Commandez vite</div></div>
       </a>
@@ -493,7 +489,7 @@ footer .tiktok-link svg{width:16px;height:16px;fill:var(--z-orange)}
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo">LE <span>Z</span></div>
+  <div class="footer-logo"><img src="/images/logo-lez.png" alt="Le Z" style="height:48px;width:auto;object-fit:contain;margin-bottom:8px;display:block;margin-left:auto;margin-right:auto"></div>
   <p>&copy; 2025 Le Z | Burgers Braisé Orléans</p>
   <p>Orléans et alentours &middot; Halal &middot; 100% Frais</p>
   <div class="footer-hours">
