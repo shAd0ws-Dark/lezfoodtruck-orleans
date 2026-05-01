@@ -8,5 +8,19 @@ export const metadata = {
 
 export default function Home() {
   const html = readFileSync(join(process.cwd(), 'public', 'lez.html'), 'utf-8')
-  return <div dangerouslySetInnerHTML={{ __html: html }} />
+
+  // Extract CSS from <style> tags
+  const styleMatch = html.match(/<style>([\s\S]*?)<\/style>/i)
+  const css = styleMatch ? styleMatch[1] : ''
+
+  // Extract body content (everything between <body> and </body>)
+  const bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)
+  const body = bodyMatch ? bodyMatch[1] : html
+
+  return (
+    <>
+      <style dangerouslySetInnerHTML={{ __html: css }} />
+      <div dangerouslySetInnerHTML={{ __html: body }} />
+    </>
+  )
 }
