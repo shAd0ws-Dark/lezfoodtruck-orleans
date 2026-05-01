@@ -6,7 +6,7 @@ const app = express();
 const PORT = 3000;
 const PUBLIC = path.resolve(__dirname, '../../public');
 
-// MIME types
+// MIME types with charset where needed
 const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -19,10 +19,11 @@ const mimeTypes = {
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.json': 'application/json',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
 };
 
 app.use((req, res, next) => {
-  // Serve from /public directory
   let filePath = path.join(PUBLIC, req.path === '/' ? '/lez.html' : req.path);
 
   // Security: prevent directory traversal
@@ -32,7 +33,6 @@ app.use((req, res, next) => {
 
   fs.stat(filePath, (err, stats) => {
     if (err || !stats.isFile()) {
-      // Try adding .html extension
       filePath += '.html';
       fs.stat(filePath, (err2, stats2) => {
         if (err2 || !stats2.isFile()) {
@@ -49,8 +49,20 @@ app.use((req, res, next) => {
 function serveFile(filePath, res) {
   const ext = path.extname(filePath).toLowerCase();
   const contentType = mimeTypes[ext] || 'application/octet-stream';
+  const isImage = ['.png','.jpg','.jpeg','.webp','.gif','.svg','.ico'].includes(ext);
+
   res.setHeader('Content-Type', contentType);
-  res.setHeader('Cache-Control', 'public, max-age=3600');
+
+  // Aggressive caching for images (1 year), moderate for HTML
+  if (isImage) {
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+  } else {
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+  }
+
+  // Enable compression hint
+  res.setHeader('Vary', 'Accept-Encoding');
+
   fs.createReadStream(filePath).pipe(res);
 }
 
